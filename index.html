@@ -34,7 +34,7 @@ input[type=checkbox]{accent-color:#7A1730;width:18px;height:18px}
 .rise{animation:rise 1.2s cubic-bezier(.22,1,.36,1) both}
 @keyframes tw{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
 .twinkle{animation:tw 3.2s ease-in-out infinite}
-@media (max-width:700px){.foot-txt{margin-left:0 !important;width:100%}.studio-dot{width:104px !important;height:104px !important;border-width:5px !important;left:2% !important;right:auto !important;bottom:6px !important}.about-fl{display:none}.hide-sm{display:none !important}.navlink{display:none}.topbar{flex-wrap:nowrap !important}.logo-top{height:56px !important}.cta-top{font-size:12px !important;padding:12px 16px !important;letter-spacing:.1em !important;white-space:nowrap}.eyebrow{letter-spacing:.12em !important;font-size:12px !important}.hero-art{zoom:.62;min-height:560px !important}section:not(.band){padding-top:76px !important;padding-bottom:76px !important}.svc-row{grid-template-columns:40px minmax(0,1fr) !important;padding-right:0 !important}.svc-line{flex-wrap:wrap;row-gap:4px}.leader{display:none}.svc-time{width:100%;text-align:left !important}.svc-time>span{display:inline !important;margin-right:8px}.divider>span:not(.dtext),.divider>svg{display:none}.dtext{letter-spacing:.12em !important}.inv{padding:44px 26px 34px !important}.wide-btn{letter-spacing:.1em !important}.deco{width:120px !important;opacity:.85}.gal{grid-template-columns:1fr 1fr !important;grid-auto-rows:auto !important;gap:14px !important}.gal>*{grid-column:span 2 !important;grid-row:auto !important}.gal>.zoom{height:420px}.gal>.g-sm{grid-column:span 1 !important;height:230px}.oval{width:290px !important;height:400px !important}}
+@media (max-width:700px){.mini-res{display:block !important}.foot-txt{margin-left:0 !important;width:100%}.studio-dot{width:104px !important;height:104px !important;border-width:5px !important;left:2% !important;right:auto !important;bottom:6px !important}.about-fl{display:none}.hide-sm{display:none !important}.navlink{display:none}.topbar{flex-wrap:nowrap !important}.logo-top{height:56px !important}.cta-top{font-size:12px !important;padding:12px 16px !important;letter-spacing:.1em !important;white-space:nowrap}.eyebrow{letter-spacing:.12em !important;font-size:12px !important}.hero-art{zoom:.62;min-height:560px !important}section:not(.band){padding-top:76px !important;padding-bottom:76px !important}.svc-row{grid-template-columns:40px minmax(0,1fr) !important;padding-right:0 !important}.svc-line{flex-wrap:wrap;row-gap:4px}.leader{display:none}.svc-time{width:100%;text-align:left !important}.svc-time>span{display:inline !important;margin-right:8px}.divider>span:not(.dtext),.divider>svg{display:none}.dtext{letter-spacing:.12em !important}.inv{padding:44px 26px 34px !important}.wide-btn{letter-spacing:.1em !important}.deco{width:120px !important;opacity:.85}.gal{grid-template-columns:1fr 1fr !important;grid-auto-rows:auto !important;gap:14px !important}.gal>*{grid-column:span 2 !important;grid-row:auto !important}.gal>.zoom{height:420px}.gal>.g-sm{grid-column:span 1 !important;height:230px}.oval{width:290px !important;height:400px !important}}
 @keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
 .sway-a{transform-origin:15% 15%;animation:rise 1.2s cubic-bezier(.22,1,.36,1) .5s both,sway 7s ease-in-out 1.8s infinite}
 .sway-b{transform-origin:85% 90%;animation:rise 1.2s cubic-bezier(.22,1,.36,1) .7s both,sway 8s ease-in-out 2s infinite reverse}
@@ -52,7 +52,7 @@ input[type=checkbox]{accent-color:#7A1730;width:18px;height:18px}
 <template id="tpl">
 
 
-<div style="position: relative; overflow: hidden; min-height: 100vh; background: radial-gradient(1100px 700px at 88% 6%, rgba(248,200,212,.55), transparent 62%), radial-gradient(900px 640px at 0% 28%, rgba(255,226,212,.55), transparent 62%), radial-gradient(800px 600px at 50% 46%, rgba(255,255,255,.55), transparent 70%)">
+<div style="position: relative; overflow-x: clip; min-height: 100vh; background: radial-gradient(1100px 700px at 88% 6%, rgba(248,200,212,.55), transparent 62%), radial-gradient(900px 640px at 0% 28%, rgba(255,226,212,.55), transparent 62%), radial-gradient(800px 600px at 50% 46%, rgba(255,255,255,.55), transparent 70%)">
 
 <!-- NAV -->
 <header class="topbar" style="position: relative; z-index: 3; max-width: 1180px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
@@ -229,6 +229,27 @@ input[type=checkbox]{accent-color:#7A1730;width:18px;height:18px}
         </div>
       </form>
 
+      <!-- Mini tarjeta flotante (solo celular) -->
+      <a href="#tarjeta" class="mini-res" aria-label="Ver mi tarjeta de reserva" style="display: none; position: sticky; bottom: 12px; z-index: 6; width: 100%; box-sizing: border-box; text-decoration: none; padding: 12px 16px 12px 18px; border-radius: 20px; background: linear-gradient(165deg, #FFFFFF, #FFF4F3); border: 1px solid #E6CB9E; box-shadow: 0 18px 40px -16px rgba(110,18,41,.55); color: #47282F">
+        <span style="display: flex; align-items: center; gap: 14px">
+          <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #9C7A4E">Tu reserva</span>
+            <sc-if value="{{ hasName }}" hint-placeholder-val="{{ false }}"><span style="font-family: 'Pinyon Script', cursive; font-size: 30px; line-height: 1.05; color: #7A1730; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ name }}</span></sc-if>
+            <sc-if value="{{ noName }}" hint-placeholder-val="{{ true }}"><span style="font-family: 'Pinyon Script', cursive; font-size: 30px; line-height: 1.05; color: #E2B8C1">tu nombre</span></sc-if>
+            <span style="font-size: 14px; color: #47282F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ miniLine }}</span>
+          </span>
+          <span style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <span style="display: flex; gap: 4px">
+              <sc-for list="{{ progress }}" as="d" hint-placeholder-count="4">
+                <sc-if value="{{ d.on }}" hint-placeholder-val="{{ false }}"><span style="width: 9px; height: 9px; border-radius: 50%; background: #7A1730"></span></sc-if>
+                <sc-if value="{{ d.off }}" hint-placeholder-val="{{ true }}"><span style="width: 9px; height: 9px; border-radius: 50%; border: 1px solid #D9B98A"></span></sc-if>
+              </sc-for>
+            </span>
+            <span style="font-size: 12px; letter-spacing: .08em; color: #743F4B">{{ progressLabel }}</span>
+          </span>
+        </span>
+      </a>
+
       <!-- Paso 2: invitación -->
       <div class="inv" style="position: relative; flex: 1 1 440px; background: linear-gradient(165deg, #FFFEFD 0%, #FFF6F4 55%, #FCEDE8 100%); border-radius: 6px; padding: 52px 46px 44px; outline: 1px solid #E6CB9E; outline-offset: -14px; box-shadow: 0 50px 90px -60px rgba(122,23,48,.55), 0 2px 0 rgba(255,255,255,.9) inset; display: flex; flex-direction: column">
         <div style="display: flex; align-items: baseline; gap: 14px">
@@ -261,7 +282,7 @@ input[type=checkbox]{accent-color:#7A1730;width:18px;height:18px}
           </sc-for>
         </div>
         <div style="margin-top: auto; padding-top: 28px">
-          <div style="position: relative; overflow: hidden; padding: 26px 24px 22px; border-radius: 18px; background: radial-gradient(260px 140px at 100% 0%, rgba(246,196,208,.45), transparent 70%), linear-gradient(165deg, #FFFFFF, #FFF5F4); border: 1px solid #EBD3B0; box-shadow: 0 18px 36px -28px rgba(122,23,48,.5); display: flex; flex-direction: column; gap: 10px; font-size: 17px; color: #47282F">
+          <div id="tarjeta" style="scroll-margin-top: 24px; position: relative; overflow: hidden; padding: 26px 24px 22px; border-radius: 18px; background: radial-gradient(260px 140px at 100% 0%, rgba(246,196,208,.45), transparent 70%), linear-gradient(165deg, #FFFFFF, #FFF5F4); border: 1px solid #EBD3B0; box-shadow: 0 18px 36px -28px rgba(122,23,48,.5); display: flex; flex-direction: column; gap: 10px; font-size: 17px; color: #47282F">
             <div style="text-align: center; padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid rgba(201,163,107,.4)">
               <p style="margin: 0; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: #9C7A4E">Reserva para</p>
               <sc-if value="{{ hasName }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-family: 'Pinyon Script', cursive; font-size: 46px; line-height: 1.1; color: #7A1730; overflow-wrap: anywhere">{{ name }}</p></sc-if>
@@ -396,7 +417,7 @@ input[type=checkbox]{accent-color:#7A1730;width:18px;height:18px}
 class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; } setState(o){ Object.assign(this.state, o); render(true); } }
 
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { service: 'soft', day: 'jue', slot: '14:00', paused: false, name: '', phone: '' }; }
+  constructor(p) { super(p); this.state = { service: 'soft', day: 'jue', slot: null, paused: false, name: '', phone: '' }; }
   renderVals() {
     const S = [
       { id: 'soft', roman: 'i', c1: '#7A1730', c2: '#E8B7C0', c3: '#F3E1D6', name: 'Soft gel / Polygel', time: '3 HS', desc: 'Extensión liviana y resistente, con la forma y el largo que sueñas.' },
@@ -433,6 +454,9 @@ class Component extends DCLogic {
       hasName: !!st.name.trim(), noName: !st.name.trim(), hasPhone: !!st.phone.trim(),
       setName: (e) => this.setState({ name: e.target.value }),
       setPhone: (e) => this.setState({ phone: e.target.value }),
+      miniLine: svc.name + ' · ' + (st.slot ? day.short + ' ' + day.num + ' · ' + st.slot + ' hs' : 'elige tu turno'),
+      progress: [true, !!st.name.trim(), !!st.phone.trim(), !!st.slot].map((on) => ({ on: on, off: !on })),
+      progressLabel: ([true, !!st.name.trim(), !!st.phone.trim(), !!st.slot].filter(Boolean).length === 4) ? 'lista ✓' : 'ver tarjeta',
       dayName: day.name,
       serviceName: svc.name,
       turnoLabel: st.slot ? day.name + ' · ' + st.slot + ' hs' : 'Elige un horario',
