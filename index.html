@@ -276,7 +276,8 @@ input[type=checkbox]{accent-color:#7A1730;width:18px;height:18px}
             <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span>Seña para confirmar</span><strong style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #7A1730">$5.000</strong></div>
             <p style="margin: 0; font-size: 15px; color: #62434A">Te confirmo el precio y el turno por WhatsApp. La seña se paga al confirmar y se descuenta del total.</p>
           </div>
-          <a href="{{ waLink }}" target="_blank" rel="noopener" class="btn wide-btn" style="margin-top: 18px; width: 100%; min-height: 54px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #8E1E3A, #6E1229); color: #FFF8F6; font-family: 'Jost', sans-serif; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none">Enviar pedido por WhatsApp</a>
+          <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}"><a href="{{ waLink }}" target="_blank" rel="noopener" class="btn wide-btn" style="margin-top: 18px; width: 100%; min-height: 54px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #8E1E3A, #6E1229); color: #FFF8F6; font-family: 'Jost', sans-serif; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none">Enviar pedido por WhatsApp</a></sc-if>
+          <sc-if value="{{ notReady }}" hint-placeholder-val="{{ true }}"><button type="button" disabled class="wide-btn" style="margin-top: 18px; width: 100%; min-height: 54px; border: 0; border-radius: 999px; background: #EAD6D9; color: #6B4C53; font-family: 'Jost', sans-serif; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; cursor: not-allowed">{{ missingLabel }}</button></sc-if>
         </div>
       </div>
       <!-- Mini tarjeta flotante (solo celular) -->
@@ -483,6 +484,9 @@ class Component extends DCLogic {
       progressLabel: ([true, !!st.name.trim(), !!st.phone.trim(), !!st.slot].filter(Boolean).length === 4) ? 'lista ✓' : 'ver tarjeta',
       miniClass: st.docked ? 'mini-res docked' : 'mini-res',
       cardClass: st.docked ? 'tarjeta-on' : '',
+      ready: !!(st.slot && st.name.trim() && st.phone.trim()),
+      notReady: !(st.slot && st.name.trim() && st.phone.trim()),
+      missingLabel: !st.name.trim() ? 'Falta tu nombre' : !st.phone.trim() ? 'Falta tu WhatsApp' : 'Elige un horario',
       dayName: day.name,
       serviceName: svc.name,
       turnoLabel: st.slot ? day.name + ' · ' + st.slot + ' hs' : 'Elige un horario',
