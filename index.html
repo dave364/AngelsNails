@@ -511,7 +511,7 @@ const comp = new Component({});
 function vals(){
   const V = comp.renderVals(), st = comp.state;
   const msg = ['Hola Ángeles! Quiero pedir un turno:', 'Servicio: ' + V.serviceName, 'Turno: ' + V.turnoLabel, 'Sistema previo: ' + (st.previo ? 'Sí, de otra manicurista' : 'No'), 'Set full diseño: ' + (st.full ? 'Sí' : 'No'),
-    'Nombre: ' + (st.name || '-'), 'WhatsApp: ' + (st.phone || '-'), '(Te mando la foto del diseño por acá)'].join('\n');
+    'Nombre: ' + (st.name || '-'), 'WhatsApp: ' + (st.phone || '-'), '📎 Foto del diseño: [en la versión final, acá va el link a la foto que cargaste en la página]'].join('\n');
   V.waLink = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
   return V;
 }
