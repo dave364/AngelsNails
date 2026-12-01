@@ -222,8 +222,8 @@ input[type=checkbox]{accent-color:#7A1730;width:18px;height:18px}
           <input id="foto" type="file" accept="image/*" style="position: absolute; width: 1px; height: 1px; opacity: 0">
         </label>
         <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 17px; color: #47282F">
-          <label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox"> Vengo con un sistema de otra manicurista</label>
-          <label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox"> Es un set full diseño</label>
+          <label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input id="previo" type="checkbox" checked="{{ previo }}" onChange="{{ togglePrevio }}"> Vengo con un sistema de otra manicurista</label>
+          <label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input id="full" type="checkbox" checked="{{ full }}" onChange="{{ toggleFull }}"> Es un set full diseño</label>
         </div>
         <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
           <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #743F4B">Nombre<input id="nombre" type="text" placeholder="Tu nombre" value="{{ name }}" onChange="{{ setName }}" autocomplete="name" style="font-family: 'Jost', sans-serif; font-size: 17px; padding: 10px 2px; border: 0; border-bottom: 1px solid #DDB98A; background: transparent; color: #3D2A2F; outline-offset: 4px"></label>
@@ -272,6 +272,7 @@ input[type=checkbox]{accent-color:#7A1730;width:18px;height:18px}
             </div>
             <div style="display: flex; justify-content: space-between; gap: 12px"><span>Servicio</span><strong style="font-weight: 600; color: #3D2A2F">{{ serviceName }}</strong></div>
             <div style="display: flex; justify-content: space-between; gap: 12px"><span>Turno</span><strong style="font-weight: 600; color: #3D2A2F">{{ turnoLabel }}</strong></div>
+            <sc-if value="{{ hasExtras }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 12px"><span>Extras</span><strong style="font-weight: 600; color: #3D2A2F; text-align: right">{{ extrasLabel }}</strong></div></sc-if>
             <div style="height: 1px; background: linear-gradient(90deg, transparent, #DDB98A, transparent)"></div>
             <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span>Seña para confirmar</span><strong style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #7A1730">$5.000</strong></div>
             <p style="margin: 0; font-size: 15px; color: #62434A">Te confirmo el precio y el turno por WhatsApp. La seña se paga al confirmar y se descuenta del total.</p>
@@ -428,7 +429,7 @@ class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; }
   } }
 
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { service: 'soft', day: 'jue', slot: null, paused: false, name: '', phone: '', docked: false };
+  constructor(p) { super(p); this.state = { service: 'soft', day: 'jue', slot: null, paused: false, name: '', phone: '', previo: false, full: false, docked: false };
   }
   componentDidMount() {
     this._onScroll = () => {
@@ -487,6 +488,11 @@ class Component extends DCLogic {
       ready: !!(st.slot && st.name.trim() && st.phone.trim()),
       notReady: !(st.slot && st.name.trim() && st.phone.trim()),
       missingLabel: !st.name.trim() ? 'Falta tu nombre' : !st.phone.trim() ? 'Falta tu WhatsApp' : 'Elige un horario',
+      previo: st.previo, full: st.full,
+      togglePrevio: (e) => this.setState({ previo: e.target.checked }),
+      toggleFull: (e) => this.setState({ full: e.target.checked }),
+      hasExtras: st.previo || st.full,
+      extrasLabel: [st.previo ? 'Retiro de sistema' : '', st.full ? 'Set full diseño' : ''].filter(Boolean).join(' · '),
       dayName: day.name,
       serviceName: svc.name,
       turnoLabel: st.slot ? day.name + ' · ' + st.slot + ' hs' : 'Elige un horario',
@@ -504,7 +510,7 @@ const WA = '5491140236240';
 const comp = new Component({});
 function vals(){
   const V = comp.renderVals(), st = comp.state;
-  const msg = ['Hola Ángeles! Quiero pedir un turno:', 'Servicio: ' + V.serviceName, 'Turno: ' + V.turnoLabel,
+  const msg = ['Hola Ángeles! Quiero pedir un turno:', 'Servicio: ' + V.serviceName, 'Turno: ' + V.turnoLabel, 'Sistema previo: ' + (st.previo ? 'Sí, de otra manicurista' : 'No'), 'Set full diseño: ' + (st.full ? 'Sí' : 'No'),
     'Nombre: ' + (st.name || '-'), 'WhatsApp: ' + (st.phone || '-'), '(Te mando la foto del diseño por acá)'].join('\n');
   V.waLink = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
   return V;
@@ -528,6 +534,7 @@ function proc(node, sc){
     const ev = Object.keys(EVENTS).find(k => k.toLowerCase() === a.name);
     if (ev){ node.removeAttribute(a.name); if (typeof v === 'function') node.addEventListener(EVENTS[ev], v); continue; }
     if (a.name === 'value'){ node.removeAttribute('value'); node.value = v == null ? '' : v; continue; }
+    if (a.name === 'checked'){ node.removeAttribute('checked'); node.checked = !!v; continue; }
     if (whole && v == null){ node.removeAttribute(a.name); continue; }
     node.setAttribute(a.name, interp(a.value, sc));
   }
